@@ -1,0 +1,77 @@
+{
+  "status": "PASS",
+  "version": "4.6.13",
+  "jar_sha256": "a11ee7bedd50ca2a16834a8945eb168b48842d2ca376b8bc44ce9f8eae39af99",
+  "windows": {
+    "installer_sha256": "f6a7ce119909b4553264d309f00275b05fae98d2322bf9dbf5e3ec9a42f7b093",
+    "installer_bytes": 315173888,
+    "embedded_jar_sha256": "a11ee7bedd50ca2a16834a8945eb168b48842d2ca376b8bc44ce9f8eae39af99",
+    "cabinet_files_verified": 964,
+    "approved_docs_stage_files_verified": 570,
+    "utf8_text_files_verified": 166,
+    "installer_language": "en-US (1033)",
+    "desktop_shortcut": true,
+    "extension_version": "4.6.13"
+  },
+  "macos": [
+    {
+      "architecture": "arm64",
+      "package_name": "MultiRoute-Downloader-4.6.13-macOS-arm64.pkg",
+      "package_bytes": 318617388,
+      "package_sha256": "aebae514e8d991936100ff975d30d44ce1ef0ab77b8def63ad8fdc2a4f1f05fb",
+      "targeted_checks": 1141,
+      "native_launcher_verified": true,
+      "physical_LAN_or_DHCP_hardware_tested": false
+    },
+    {
+      "architecture": "x86_64",
+      "package_name": "MultiRoute-Downloader-4.6.13-macOS-x86_64.pkg",
+      "package_bytes": 312336240,
+      "package_sha256": "823a4e01d86a3bef89489e93eaf5ee39770841e6f81df44eb8ecc061d88bf0f3",
+      "targeted_checks": 1141,
+      "native_launcher_verified": true,
+      "physical_LAN_or_DHCP_hardware_tested": false
+    }
+  ],
+  "dns_recovery": {
+    "cdn_rrset_checks": 50,
+    "encrypted_recovery_checks": 78,
+    "tunnel_diagnostic_checks": 49,
+    "dnssec_validation_checks": 322,
+    "secure_dns_protocol_checks": 42,
+    "error_journal_checks": 18,
+    "maximum_records": 64,
+    "twenty_five_addresses_verified": true,
+    "same_provider_and_selected_route": true,
+    "strict_and_bogus_fail_closed": true,
+    "technical_fallback_marked_unchecked_and_logged": true
+  },
+  "download_start_column": {
+    "position": "penultimate_before_gateways",
+    "persisted_first_start": true,
+    "resume_preserves_start": true,
+    "chronological_sort": true,
+    "legacy_unknown_shown_as_dash": true,
+    "interface_languages": 12,
+    "focused_checks": 75,
+    "unicode_and_font_16_verified": true
+  },
+  "local_update": {
+    "version": "4.6.13",
+    "jobs_preserved": 640,
+    "job_metadata_unchanged": true,
+    "default_pointer_unchanged": true
+  },
+  "screenshots": {
+    "current_english_images": 30,
+    "hls_languages": 12,
+    "hls_images": 72,
+    "hls_chrome_images_refreshed": 12,
+    "hls_download_table_images_refreshed": 12,
+    "unchanged_hls_forms_reverified": 48,
+    "courier_images": "static",
+    "synthetic_demo_data": true
+  },
+  "application_source_published": false,
+  "private_issuer_material_published": false
+}
