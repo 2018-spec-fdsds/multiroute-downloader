@@ -1,0 +1,215 @@
+name: Native macOS packages from compiled binaries
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - name: Download approved draft binaries without executing them
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REPOSITORY" = '2018-spec-fdsds/multiroute-downloader'
+          mkdir -p "$RUNNER_TEMP/mr4613-inputs"
+          gh release download 'v4.6.13' --repo "$GITHUB_REPOSITORY" --pattern 'MultiRoute-4.6.13-MacInputs.zip' --dir "$RUNNER_TEMP/mr4613-inputs"
+          gh release download 'v4.6.12' --repo "$GITHUB_REPOSITORY" --pattern 'MultiRoute-Downloader-4.6.12-macOS-*.pkg' --dir "$RUNNER_TEMP/mr4613-inputs"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: compiled-macos-inputs
+          path: ${{ runner.temp }}/mr4613-inputs/*
+          if-no-files-found: error
+          retention-days: 1
+  macos:
+    needs: prepare
+    permissions:
+      contents: read
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: macos-26
+            architecture: arm64
+          - runner: macos-15-intel
+            architecture: x86_64
+    runs-on: ${{ matrix.runner }}
+    env:
+      PYTHONUTF8: '1'
+      PYTHONIOENCODING: utf-8
+    steps:
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: compiled-macos-inputs
+          path: ${{ runner.temp }}/mr4613-inputs
+      - name: Verify and unpack compiled input archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path, PurePosixPath
+          import hashlib, os, stat, zipfile
+          root=Path(os.environ['RUNNER_TEMP'])/'mr4613-inputs'
+          path=root/'MultiRoute-4.6.13-MacInputs.zip'
+          assert hashlib.sha256(path.read_bytes()).hexdigest()=='ff661164d45eec4d1422e5c0251b75d85c2a1aea3fb48d877851cf8dd8dd1a85'
+          destination=root/'compiled';destination.mkdir()
+          with zipfile.ZipFile(path) as archive:
+              entries=archive.infolist();names=[item.filename for item in entries]
+              assert len(names)==len(set(names)) and len(names)<2500
+              assert sum(item.file_size for item in entries)<384*1024*1024
+              for item in entries:
+                  name=PurePosixPath(item.filename)
+                  assert chr(92) not in item.filename
+                  assert not name.is_absolute() and '..' not in name.parts and ':' not in item.filename and '\\' not in item.filename
+                  assert name.suffix.lower() not in {'.java','.c','.h','.cpp','.hpp','.py','.pyw'}
+                  assert stat.S_IFMT(item.external_attr>>16)!=stat.S_IFLNK and not item.is_dir()
+              assert archive.testzip() is None
+              archive.extractall(destination)
+          PY
+      - name: Repackage and verify native image using compiled fixtures only
+        env:
+          ARCHITECTURE: ${{ matrix.architecture }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          unset GH_TOKEN GITHUB_TOKEN
+          python3 "$RUNNER_TEMP/mr4613-inputs/compiled/packager.pyc" --architecture "$ARCHITECTURE" --inputs "$RUNNER_TEMP/mr4613-inputs/compiled" --baseline "$RUNNER_TEMP/mr4613-inputs/MultiRoute-Downloader-4.6.12-macOS-${ARCHITECTURE}.pkg" --output "$RUNNER_TEMP/mr4613-output"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: multiroute-binary-macos-${{ matrix.architecture }}
+          path: |
+            ${{ runner.temp }}/mr4613-output/*.pkg
+            ${{ runner.temp }}/mr4613-output/*report.json
+          if-no-files-found: error
+          retention-days: 7
+
+  publish_verified_draft:
+    needs: macos
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: multiroute-binary-macos-arm64
+          path: ${{ runner.temp }}/mr4613-verified/arm64
+      - uses: actions/download-artifact@v4
+        with:
+          name: multiroute-binary-macos-x86_64
+          path: ${{ runner.temp }}/mr4613-verified/x86_64
+      - name: Verify same-run native packages and upload only to the approved draft
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PYTHONUTF8: '1'
+          PYTHONIOENCODING: utf-8
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+          import hashlib,json,os,re,subprocess
+          repo='2018-spec-fdsds/multiroute-downloader';version='4.6.13';release_id=471389092
+          assert os.environ['GITHUB_REPOSITORY']==repo and os.environ['GITHUB_EVENT_NAME']=='workflow_dispatch'
+          expected_input='ff661164d45eec4d1422e5c0251b75d85c2a1aea3fb48d877851cf8dd8dd1a85';expected_jar='a11ee7bedd50ca2a16834a8945eb168b48842d2ca376b8bc44ce9f8eae39af99';expected_testkit='84763678b23592fd3e3f5028811ea016ce2545a35e7cfef0e90df6a9ace3153c'
+          baseline={'arm64': {'package_sha256': 'd0937ca5817920afc2ae90cf66ad3ddd4b015c9f8f4a6d2bec1cb64494300426', 'helper_sha256': {'gateway-net': '43525849989e02438f09e77e89c2de7bec0fc944ed2e75a70acf0c2e47ebb503', 'gateway-launch': 'bd2879545ea2f32e007830723ab589b19cf3907c84da5733ee7fc2fd1fbad529'}}, 'x86_64': {'package_sha256': 'c4a9bc441634ca4a13dda2f1a8e7e5adb0bcfbb8a0012d1b4b2e468044999406', 'helper_sha256': {'gateway-net': 'f716ce396b0768fd0471e634295c1dba11590cb2b485a296039696ca2899f82c', 'gateway-launch': '54d3c065bc72c669fb9c1502bd57685df4c47263fcbc49a20192c3c8f3ca3cae'}}}
+          specifications={'MacRuntime4613Test': {'minimum_checks': 963, 'required_flags': {'external_network_used': False, 'real_user_state_modified': False, 'high_rate_refill_checked': True, 'start_column_checked': True}}, 'DnssecCdnRrsetTestNative4613': {'minimum_checks': 50, 'required_flags': {'external_network_used': False, 'real_user_state_modified': False, 'loopback_only': True}}, 'SecureDnsRecoveryTestNative4613': {'minimum_checks': 78, 'required_flags': {'external_network_used': False, 'real_user_state_modified': False, 'loopback_only': True}}, 'DnssecTunnelCauseTest4613Native4613': {'minimum_checks': 49, 'required_flags': {'external_network_used': False, 'real_user_state_modified': False, 'loopback_only': True}}}
+          def gh(*args):
+              p=subprocess.run(['gh',*map(str,args)],capture_output=True,encoding='utf-8',errors='strict',timeout=600)
+              if p.returncode:raise RuntimeError(p.stderr[-2000:])
+              return p.stdout
+          def api(path):return json.loads(gh('api','repos/'+repo+'/'+path))
+          def unique(pairs):
+              result={}
+              for key,value in pairs:assert key not in result;result[key]=value
+              return result
+          def sha(path):
+              with path.open('rb') as stream:return hashlib.file_digest(stream,'sha256').hexdigest()
+          run_id=int(os.environ['GITHUB_RUN_ID']);run=api('actions/runs/'+str(run_id))
+          assert run['id']==run_id and run['event']=='workflow_dispatch' and run['head_branch']=='main'
+          assert run['head_sha']==os.environ['GITHUB_SHA'] and run['run_attempt']==int(os.environ['GITHUB_RUN_ATTEMPT'])
+          assert run['repository']['full_name']==repo and run['head_repository']['full_name']==repo
+          assert run['path']=='.github/workflows/native-binary-macos-4.6.13.yml'
+          jobs=api('actions/runs/'+str(run_id)+'/jobs?per_page=100')['jobs']
+          native=[job for job in jobs if job['name'].startswith('macos (')]
+          assert len(native)==2 and all(job['conclusion']=='success' for job in native)
+          artifacts=api('actions/runs/'+str(run_id)+'/artifacts?per_page=100')['artifacts']
+          for arch in ('arm64','x86_64'):
+              found=[row for row in artifacts if row['name']=='multiroute-binary-macos-'+arch]
+              assert len(found)==1 and found[0]['expired'] is False
+          release=api('releases/'+str(release_id))
+          assert release['id']==release_id and release['draft'] is True and release['tag_name']=='v'+version
+          trueflags=('runtime_payload_byte_identical','native_payload_byte_identical','installer_scripts_byte_identical','branding_resources_byte_identical','library_payload_byte_identical','legal_catalog_byte_identical','outer_launcher_machine_code_unchanged','package_payload_matches_verified_image','bom_regenerated_and_complete','adhoc_outer_signature_verified')
+          falseflags=('developer_id_signed','notarized','application_source_uploaded','os_network_changed','privileged_installer_executed','capture_started','actual_user_state_modified')
+          packages=[]
+          for arch in ('arm64','x86_64'):
+              folder=Path(os.environ['RUNNER_TEMP'])/'mr4613-verified'/arch
+              name=f'MultiRoute-Downloader-{version}-macOS-{arch}.pkg';path=folder/name;report_path=folder/'macos-binary-refresh-report.json'
+              assert {p.name for p in folder.iterdir()}=={name,report_path.name}
+              assert all(p.is_file() and not p.is_symlink() for p in folder.iterdir())
+              assert report_path.stat().st_size<2*1024*1024
+              text=report_path.read_text(encoding='utf-8');assert '\ufffd' not in text
+              report=json.loads(text,object_pairs_hook=unique)
+              assert report['status']=='PASS' and report['version']==version and report['architecture']==arch and report['base_version']=='4.6.12'
+              assert report['package']==name and report['package_size']==path.stat().st_size>100*1024*1024
+              assert report['input_archive_sha256']==expected_input and report['application_jar_sha256']==expected_jar and report['testkit_sha256']==expected_testkit
+              assert report['baseline_package_sha256']==baseline[arch]['package_sha256'] and report['helper_sha256']==baseline[arch]['helper_sha256']
+              assert report['native_component_version']=='4.3.2' and report['minimum_macos']==('26.0' if arch=='arm64' else '15.0')
+              assert report['receipt_identifier']=='local.multiroute.resume' and report['receipt_version']==version
+              assert all(report[flag] is True for flag in trueflags) and all(report[flag] is False for flag in falseflags)
+              assert report['distribution_semantic_verification']['status']=='PASS'
+              launch=report['native_launcher_check'];assert launch['ok'] is True and launch['native_desktop'] is True and launch['version']==version and launch['os']=='Mac OS X'
+              assert launch['java_version']=='21.0.12.1' and launch['arch'] in ({'arm64','aarch64'} if arch=='arm64' else {'amd64','x86_64'})
+              assert report['fixture_groups']==len(report['fixtures'])==len(specifications)==4
+              assert {row['name'] for row in report['fixtures']}==set(specifications)
+              checks=0
+              for row in report['fixtures']:
+                  spec=specifications[row['name']];child=row['report']
+                  assert child['status']=='PASS' and child['version']==version and child['checks']>=spec['minimum_checks']
+                  for key,value in spec['required_flags'].items():assert child[key]==value and type(child[key]) is type(value)
+                  assert all(re.fullmatch('[a-f0-9]{64}',row[key]) for key in ('stdout_sha256','stderr_sha256'))
+                  checks+=child['checks']
+              assert checks>=1104
+              with path.open('rb') as stream:assert stream.read(4)==b'xar!'
+              digest=sha(path);assert digest==report['package_sha256']
+              packages.append({'name':name,'path':path,'sha256':digest,'bytes':path.stat().st_size,'checks':checks,'report_sha256':sha(report_path)})
+          # Both architectures must pass all checks before the first upload.
+          result=[]
+          for package in packages:
+              release=api('releases/'+str(release_id));assert release['draft'] is True and release['tag_name']=='v'+version
+              existing=[asset for asset in release['assets'] if asset['name']==package['name']]
+              assert len(existing)<=1
+              if existing:
+                  asset=existing[0];assert asset['state']=='uploaded' and asset['size']==package['bytes'] and asset['digest']=='sha256:'+package['sha256']
+              else:
+                  gh('release','upload','v'+version,package['path'],'--repo',repo)
+              release=api('releases/'+str(release_id));asset=next(asset for asset in release['assets'] if asset['name']==package['name'])
+              assert release['draft'] is True and asset['state']=='uploaded' and asset['size']==package['bytes'] and asset['digest']=='sha256:'+package['sha256']
+              result.append({key:value for key,value in package.items() if key!='path'})
+          receipt={'status':'PASS','version':version,'release_id':release_id,'run_id':run_id,'head_sha':run['head_sha'],'input_archive_sha256':expected_input,'application_jar_sha256':expected_jar,'release_draft':True,'packages':result,'native_binaries_executed_in_upload_job':False}
+          output=Path(os.environ['RUNNER_TEMP'])/'MAC-CI-DRAFT-UPLOAD.json';output.write_text(json.dumps(receipt,indent=2)+'\n',encoding='utf-8');print(json.dumps(receipt))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: macos-verified-draft-upload
+          path: ${{ runner.temp }}/MAC-CI-DRAFT-UPLOAD.json
+          if-no-files-found: error
+          retention-days: 7
