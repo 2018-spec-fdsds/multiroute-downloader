@@ -1,0 +1,440 @@
+{
+  "version": "4.6.14",
+  "jar": "github/multiroute-resume/MultiRoute-Downloader.jar",
+  "jar_sha256": "9b15534259fc139a18fb7de669ba0fb486a7fa4aaab409b0fe4de9dc4f967f6e",
+  "all_assets_fresh": true,
+  "old_stills_reused": false,
+  "image_count": 30,
+  "interface_language": "English",
+  "network_operations": 0,
+  "user_profile_read": false,
+  "clipboard_read": false,
+  "production_modified": false,
+  "public_repository_modified": false,
+  "rendering": "Actual current production JAR Swing components printed to BufferedImage using isolated synthetic profiles; no desktop screenshots.",
+  "synthetic_limit": {
+    "gateway": "192.168.1.1",
+    "gateway_limit_bps": 1562500,
+    "expected_display": "12.5 Mbit/s",
+    "real_user_limits_used": false
+  },
+  "harnesses": [
+    {
+      "file": "work/release4614/screens/PublicScreens4614.java",
+      "sha256": "ec74834a57d424b79eea240147cdfceeeb5f50995ef45200a092faa5e768a012"
+    },
+    {
+      "file": "work/release4614/screens/FullWindowShowcase4614.java",
+      "sha256": "a1f73e24ae49570db388d9a01f3ad360e4ed1cd6e2ab7c93fa1a72dc6ce64a13"
+    }
+  ],
+  "courier_stills": {
+    "count": 12,
+    "static": true,
+    "method": "Actual current DownloadAvatar in actual DesktopUI avatarHost; synthetic running transfers 256 MiB, 2 GiB, 12 GiB; one walk pose, 650 ms decoder warmup.",
+    "source_jar_sha256": "9b15534259fc139a18fb7de669ba0fb486a7fa4aaab409b0fe4de9dc4f967f6e"
+  },
+  "gallery_scenarios": [
+    {
+      "user_profile_accessed": false,
+      "network_callbacks": 0,
+      "scene": "clean-chat-en",
+      "os_network_changed": false,
+      "version": "4.6.14",
+      "illustrative_data_only": true,
+      "status": "PASS",
+      "production_classes_unmodified": true
+    },
+    {
+      "os_network_changed": false,
+      "version": "4.6.14",
+      "illustrative_data_only": true,
+      "status": "PASS",
+      "production_classes_unmodified": true,
+      "user_profile_accessed": false,
+      "network_callbacks": 0,
+      "scene": "clean-community-en"
+    },
+    {
+      "status": "PASS",
+      "illustrative_data_only": true,
+      "version": "4.6.14",
+      "os_network_changed": false,
+      "scene": "clean-graphite-en",
+      "network_callbacks": 0,
+      "user_profile_accessed": false,
+      "production_classes_unmodified": true
+    },
+    {
+      "version": "4.6.14",
+      "os_network_changed": false,
+      "scene": "clean-neon-en",
+      "network_callbacks": 0,
+      "user_profile_accessed": false,
+      "production_classes_unmodified": true,
+      "status": "PASS",
+      "illustrative_data_only": true
+    },
+    {
+      "illustrative_data_only": true,
+      "status": "PASS",
+      "production_classes_unmodified": true,
+      "user_profile_accessed": false,
+      "network_callbacks": 0,
+      "scene": "clean-nordic-en",
+      "os_network_changed": false,
+      "version": "4.6.14"
+    },
+    {
+      "version": "4.6.14",
+      "os_network_changed": false,
+      "scene": "clean-rose-en",
+      "network_callbacks": 0,
+      "user_profile_accessed": false,
+      "production_classes_unmodified": true,
+      "status": "PASS",
+      "illustrative_data_only": true
+    },
+    {
+      "user_profile_accessed": false,
+      "production_classes_unmodified": true,
+      "status": "PASS",
+      "illustrative_data_only": true,
+      "version": "4.6.14",
+      "os_network_changed": false,
+      "scene": "clean-streams-en",
+      "network_callbacks": 0
+    },
+    {
+      "production_classes_unmodified": true,
+      "status": "PASS",
+      "illustrative_data_only": true,
+      "version": "4.6.14",
+      "os_network_changed": false,
+      "scene": "clean-studio-en",
+      "network_callbacks": 0,
+      "user_profile_accessed": false
+    },
+    {
+      "scene": "error-guide-en",
+      "os_network_changed": false,
+      "version": "4.6.14",
+      "illustrative_data_only": true,
+      "status": "PASS",
+      "production_classes_unmodified": true,
+      "user_profile_accessed": false,
+      "network_callbacks": 0
+    },
+    {
+      "user_profile_accessed": false,
+      "network_callbacks": 0,
+      "scene": "network-gateways-en",
+      "os_network_changed": false,
+      "version": "4.6.14",
+      "illustrative_data_only": true,
+      "status": "PASS",
+      "production_classes_unmodified": true
+    },
+    {
+      "version": "4.6.14",
+      "os_network_changed": false,
+      "scene": "new-download-en",
+      "network_callbacks": 0,
+      "user_profile_accessed": false,
+      "production_classes_unmodified": true,
+      "status": "PASS",
+      "illustrative_data_only": true
+    },
+    {
+      "version": "4.6.14",
+      "os_network_changed": false,
+      "scene": "settings-en",
+      "network_callbacks": 0,
+      "user_profile_accessed": false,
+      "production_classes_unmodified": true,
+      "status": "PASS",
+      "illustrative_data_only": true
+    },
+    {
+      "illustrative_data_only": true,
+      "status": "PASS",
+      "production_classes_unmodified": true,
+      "user_profile_accessed": false,
+      "network_callbacks": 0,
+      "scene": "skin-system-en",
+      "os_network_changed": false,
+      "version": "4.6.14"
+    },
+    {
+      "illustrative_data_only": true,
+      "status": "PASS",
+      "production_classes_unmodified": true,
+      "user_profile_accessed": false,
+      "network_callbacks": 0,
+      "scene": "speed-graph-en",
+      "os_network_changed": false,
+      "version": "4.6.14"
+    },
+    {
+      "user_profile_accessed": false,
+      "network_callbacks": 0,
+      "scene": "uploads-en",
+      "os_network_changed": false,
+      "version": "4.6.14",
+      "illustrative_data_only": true,
+      "status": "PASS",
+      "production_classes_unmodified": true
+    }
+  ],
+  "images": [
+    {
+      "file": "female_brown-12288mib-walk.png",
+      "sha256": "f87e5fa9c8242540b42e88a998f032a46a01dfe11058768981535c746e0453b2",
+      "dimensions": [
+        800,
+        160
+      ]
+    },
+    {
+      "file": "female_brown-2048mib-walk.png",
+      "sha256": "7e10a40aa20d9ed69cd8cccd09a506400b99b906fb35ff200036719d9c106237",
+      "dimensions": [
+        800,
+        160
+      ]
+    },
+    {
+      "file": "female_brown-256mib-walk.png",
+      "sha256": "8ad7e939faccc470d65b8d10360238a60fe48265bd6db60ec7dfad00681c3251",
+      "dimensions": [
+        800,
+        160
+      ]
+    },
+    {
+      "file": "male_brown-12288mib-walk.png",
+      "sha256": "b45ec7c3953c44eb6067c993bde7d77122db799e2497fe005f3afaeb1f606eae",
+      "dimensions": [
+        800,
+        160
+      ]
+    },
+    {
+      "file": "male_brown-2048mib-walk.png",
+      "sha256": "46b1ccfa66297d7c9b82cc5bce9961da53df3d7177d966bb1d30163ddfe1d304",
+      "dimensions": [
+        800,
+        160
+      ]
+    },
+    {
+      "file": "male_brown-256mib-walk.png",
+      "sha256": "f2157861a8de923a962a8012d34e586ea71ee522df4572ee1fbdd7c0b8eb837f",
+      "dimensions": [
+        800,
+        160
+      ]
+    },
+    {
+      "file": "man-12288mib-walk.png",
+      "sha256": "7e23a19f225cd9095b6058a3c5de172a06d70a22e03005080822d4e086d67447",
+      "dimensions": [
+        800,
+        160
+      ]
+    },
+    {
+      "file": "man-2048mib-walk.png",
+      "sha256": "c52784ef99339e12a4471b9bc51db55b9452878e6d82c1ed0cbcf0ba8c8cd1dc",
+      "dimensions": [
+        800,
+        160
+      ]
+    },
+    {
+      "file": "man-256mib-walk.png",
+      "sha256": "82efc88b2b140bb5b5bf9e179fb82e672c20b92703733ed1ae9c4170d2303596",
+      "dimensions": [
+        800,
+        160
+      ]
+    },
+    {
+      "file": "multiroute-4.6.14-appearance-en.png",
+      "sha256": "9cd75e3ec4d3d96759bbf05807ca0e5ab0e4ba3a547b63241d01c80b1785b338",
+      "dimensions": [
+        644,
+        603
+      ]
+    },
+    {
+      "file": "multiroute-4.6.14-clean-chat-en.png",
+      "sha256": "6f8c0a8d75dd1e3655b8b8503bf446ed0fb8a33c58db45c0bba666a75fe1ca88",
+      "dimensions": [
+        1584,
+        953
+      ]
+    },
+    {
+      "file": "multiroute-4.6.14-clean-community-en.png",
+      "sha256": "cd641361e754da7394ae95d599ad5d64c339e382060aa78ba517fb2cf3a276c6",
+      "dimensions": [
+        1584,
+        953
+      ]
+    },
+    {
+      "file": "multiroute-4.6.14-clean-graphite-en.png",
+      "sha256": "d6679c51b13edff4e19052364a3f1a713f56edf4d860b8f29cedaf57937d618a",
+      "dimensions": [
+        1584,
+        953
+      ]
+    },
+    {
+      "file": "multiroute-4.6.14-clean-neon-en.png",
+      "sha256": "05d07c1155bdd6428a50f6134ef1b9c594b44a77665d7f8e32e1f7653d892b0d",
+      "dimensions": [
+        1584,
+        953
+      ]
+    },
+    {
+      "file": "multiroute-4.6.14-clean-nordic-en.png",
+      "sha256": "79847463bcb4cfda6920857fe6a5529502726de4cdc3bb33ccf97967cd3590de",
+      "dimensions": [
+        1584,
+        953
+      ]
+    },
+    {
+      "file": "multiroute-4.6.14-clean-rose-en.png",
+      "sha256": "58713c7479171dfd050dc640ba1bffdfd8d8871330133de7029dcc037e6059f3",
+      "dimensions": [
+        1584,
+        953
+      ]
+    },
+    {
+      "file": "multiroute-4.6.14-clean-streams-en.png",
+      "sha256": "8a527f898fb104834a1e26369eced10733330f5681a7ce144a873f3a82ea0d64",
+      "dimensions": [
+        1584,
+        953
+      ]
+    },
+    {
+      "file": "multiroute-4.6.14-clean-studio-en.png",
+      "sha256": "7d4d761fab2b4bf35ea711d1cb61600d44c9c19afad043d654a4960bd45da083",
+      "dimensions": [
+        1584,
+        953
+      ]
+    },
+    {
+      "file": "multiroute-4.6.14-downloads-en.png",
+      "sha256": "6b6c6e6cef6ce95da73659ed3a5675400f39cb44da3c2003c7eed09681d5b402",
+      "dimensions": [
+        1584,
+        993
+      ]
+    },
+    {
+      "file": "multiroute-4.6.14-error-guide-en.png",
+      "sha256": "54be610b7cbbae240b762090464c0f6a2d8b5ffd2fa5b65c35b93ea72f2170ab",
+      "dimensions": [
+        1034,
+        633
+      ]
+    },
+    {
+      "file": "multiroute-4.6.14-network-en.png",
+      "sha256": "c8175d4ab0e764a35f3d983d161eb0aebd411f05d21f16055fc3192a759bf0ad",
+      "dimensions": [
+        1584,
+        1413
+      ]
+    },
+    {
+      "file": "multiroute-4.6.14-network-gateways-en.png",
+      "sha256": "f108cb06ce90f68349f22a45c10bdb252e7e38e1ffb9f685ae745233549a6c41",
+      "dimensions": [
+        1584,
+        1233
+      ]
+    },
+    {
+      "file": "multiroute-4.6.14-new-download-en.png",
+      "sha256": "3e1afbd2afe617e26fac64a7f47a8799e994c9af62b5e4111d354b126fedee1b",
+      "dimensions": [
+        744,
+        643
+      ]
+    },
+    {
+      "file": "multiroute-4.6.14-settings-en.png",
+      "sha256": "04def1367c10547a3672144dc8bab8a519eb7a96322362183367283d83939af4",
+      "dimensions": [
+        1584,
+        953
+      ]
+    },
+    {
+      "file": "multiroute-4.6.14-skin-system-en.png",
+      "sha256": "b399b0a9db3441216cac7e68467578ab182715516632de98f6bc6759942a6334",
+      "dimensions": [
+        1584,
+        961
+      ]
+    },
+    {
+      "file": "multiroute-4.6.14-speed-graph-en.png",
+      "sha256": "740f7781f6328c96fb435bc1bdf576d0a857ea0086cdd6a372b00059b585b58c",
+      "dimensions": [
+        834,
+        293
+      ]
+    },
+    {
+      "file": "multiroute-4.6.14-uploads-en.png",
+      "sha256": "2e49571f4940ec9968be2da4ee31089735188006b59be56b1518b030b6015910",
+      "dimensions": [
+        1584,
+        953
+      ]
+    },
+    {
+      "file": "woman-12288mib-walk.png",
+      "sha256": "0d05a546d5118db36e8798c5b7dc178433049d8a81a61dd2d92de17a7009894f",
+      "dimensions": [
+        800,
+        160
+      ]
+    },
+    {
+      "file": "woman-2048mib-walk.png",
+      "sha256": "4586939e18d0a1e9d5ecc576590926ef5db9f391b90beffce3b7304044610bf5",
+      "dimensions": [
+        800,
+        160
+      ]
+    },
+    {
+      "file": "woman-256mib-walk.png",
+      "sha256": "59e7037b35b17d445bd6cc6a4e1ae60b728c5b93efef157e5ad92ba8cb3a6146",
+      "dimensions": [
+        800,
+        160
+      ]
+    }
+  ],
+  "download_start_column": {
+    "model_index": 9,
+    "visual_index": 8,
+    "last_column_model_index": 6,
+    "field": "first_started_at",
+    "owned_fixed_dates": true,
+    "actual_jar_order_asserted": true
+  },
+  "visual_review": "PASS; root approved full-size current English download frame and HLS frame, English interface, penultimate date column without overlap; docs agent reviewed full UI sheet and courier sheet."
+}

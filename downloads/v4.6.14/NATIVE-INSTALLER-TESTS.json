@@ -1,0 +1,68 @@
+{
+  "status": "PASS",
+  "version": "4.6.14",
+  "jar_sha256": "9b15534259fc139a18fb7de669ba0fb486a7fa4aaab409b0fe4de9dc4f967f6e",
+  "windows": {
+    "installer_sha256": "81892745cabb7799281c5150dc7fb37df2fc6e635ed34881ccdd3a5101cd0f07",
+    "installer_bytes": 317119488,
+    "embedded_jar_sha256": "9b15534259fc139a18fb7de669ba0fb486a7fa4aaab409b0fe4de9dc4f967f6e",
+    "cabinet_files_verified": 1068,
+    "approved_docs_stage_files_verified": 674,
+    "utf8_text_files_verified": 167,
+    "installer_language": "en-US (1033)",
+    "desktop_shortcut": true,
+    "extension_version": "4.6.14"
+  },
+  "macos": [
+    {
+      "architecture": "arm64",
+      "package_name": "MultiRoute-Downloader-4.6.14-macOS-arm64.pkg",
+      "package_bytes": 321907132,
+      "package_sha256": "626dd11c4934b21aa6ae40fd96e47ad6149d6f19a5aee801b7b9e7d5f2a45ffc",
+      "targeted_checks": 1064,
+      "native_launcher_verified": true,
+      "physical_LAN_or_DHCP_hardware_tested": false
+    },
+    {
+      "architecture": "x86_64",
+      "package_name": "MultiRoute-Downloader-4.6.14-macOS-x86_64.pkg",
+      "package_bytes": 315628828,
+      "package_sha256": "79d2826ebfe9c2672343370ba75481c5baa4a8ce373b025a997b3d12452fb5c8",
+      "targeted_checks": 1064,
+      "native_launcher_verified": true,
+      "physical_LAN_or_DHCP_hardware_tested": false
+    }
+  ],
+  "repeat_launch": {
+    "early_identity_before_transfer_initialization": true,
+    "pending_activation_until_window_ready": true,
+    "normal_repeat_does_not_replace_controller": true,
+    "autostart_repeat_stays_quiet": true,
+    "unknown_listener_still_rejected": true,
+    "exact_instance_key_required": true,
+    "loopback_bypasses_http_proxy": true,
+    "targeted_windows_foreground_permission": true,
+    "integration_http_and_ui_checks": 35,
+    "autostart_process_checks": 44,
+    "autostart_ui_checks": 126,
+    "lsof_parser_checks": 10,
+    "isolated_core_cases": 3,
+    "installed_normal_repeat_exit": 0,
+    "installed_normal_repeat_keeps_pid": true
+  },
+  "local_update": {
+    "version": "4.6.14",
+    "job_metadata_unchanged": true,
+    "default_pointer_unchanged": true
+  },
+  "screenshots": {
+    "current_english_images": 30,
+    "hls_languages": 12,
+    "hls_images": 72,
+    "courier_images": "static",
+    "synthetic_demo_data": true
+  },
+  "application_source_published": false,
+  "private_issuer_material_published": false,
+  "user_download_metadata_published": false
+}
