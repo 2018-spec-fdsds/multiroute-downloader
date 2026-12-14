@@ -67,7 +67,7 @@ jobs:
           import hashlib, os, stat, zipfile
           root=Path(os.environ['RUNNER_TEMP'])/'mr4614-inputs'
           path=root/'MultiRoute-4.6.14-MacInputs.zip'
-          assert hashlib.sha256(path.read_bytes()).hexdigest()=='3b0ca498b2b6e61528d411d8a6fa70a073bf50288458b20489f5f20687bdef04'
+          assert hashlib.sha256(path.read_bytes()).hexdigest()=='5cf3950a7b21b584a8022d495da15eb0e21889644eaa1e088c519ac3297efee5'
           destination=root/'compiled';destination.mkdir()
           with zipfile.ZipFile(path) as archive:
               entries=archive.infolist();names=[item.filename for item in entries]
@@ -129,9 +129,9 @@ jobs:
           import hashlib,json,os,re,subprocess
           repo='2018-spec-fdsds/multiroute-downloader';version='4.6.14';release_id=481153595
           assert os.environ['GITHUB_REPOSITORY']==repo and os.environ['GITHUB_EVENT_NAME']=='workflow_dispatch'
-          expected_input='3b0ca498b2b6e61528d411d8a6fa70a073bf50288458b20489f5f20687bdef04';expected_jar='9b15534259fc139a18fb7de669ba0fb486a7fa4aaab409b0fe4de9dc4f967f6e';expected_testkit='af103c56ce26eadd5afd1f0bdbc5fa38b807ac6fe0c5a9dbf7dc77abcfb5a0c3'
+          expected_input='5cf3950a7b21b584a8022d495da15eb0e21889644eaa1e088c519ac3297efee5';expected_jar='9b15534259fc139a18fb7de669ba0fb486a7fa4aaab409b0fe4de9dc4f967f6e';expected_testkit='63cee89affa8adf57278f0d295f1ffc2c9296c81a0271f6a1eb666ad12bfa6cd'
           baseline={'arm64': {'package_sha256': 'aebae514e8d991936100ff975d30d44ce1ef0ab77b8def63ad8fdc2a4f1f05fb', 'helper_sha256': {'gateway-net': '43525849989e02438f09e77e89c2de7bec0fc944ed2e75a70acf0c2e47ebb503', 'gateway-launch': 'bd2879545ea2f32e007830723ab589b19cf3907c84da5733ee7fc2fd1fbad529'}}, 'x86_64': {'package_sha256': '823a4e01d86a3bef89489e93eaf5ee39770841e6f81df44eb8ecc061d88bf0f3', 'helper_sha256': {'gateway-net': 'f716ce396b0768fd0471e634295c1dba11590cb2b485a296039696ca2899f82c', 'gateway-launch': '54d3c065bc72c669fb9c1502bd57685df4c47263fcbc49a20192c3c8f3ca3cae'}}}
-          specifications={'MacRuntime4614Test': {'minimum_checks': 963, 'required_flags': {'external_network_used': False, 'real_user_state_modified': False, 'high_rate_refill_checked': True, 'start_column_checked': True}}, 'MacStartupHttpUi4614Test': {'minimum_checks': 35, 'required_flags': {'external_network_used': False, 'real_user_state_modified': False, 'early_identity_and_activation_checked': True, 'native_window_restore_checked': True}}, 'MacActivation4614Test': {'minimum_checks': 40, 'required_flags': {'external_network_used': False, 'real_user_state_modified': False, 'native_lsof_owner_checked': True, 'default_proxy_bypassed': True, 'prelistener_activation_checked': True, 'foreign_owner_rejected': True, 'lsof_legacy_field_compatibility_checked': True}}}
+          specifications={'MacRuntime4614Test': {'minimum_checks': 963, 'required_flags': {'external_network_used': False, 'real_user_state_modified': False, 'high_rate_refill_checked': True, 'start_column_checked': True}}, 'MacActivation4614Test': {'minimum_checks': 40, 'required_flags': {'external_network_used': False, 'real_user_state_modified': False, 'native_lsof_owner_checked': True, 'default_proxy_bypassed': True, 'prelistener_activation_checked': True, 'foreign_owner_rejected': True, 'lsof_legacy_field_compatibility_checked': True}}, 'MacStartupHttpUi4614Test': {'minimum_checks': 35, 'required_flags': {'external_network_used': False, 'real_user_state_modified': False, 'early_identity_and_activation_checked': True, 'native_window_restore_checked': True}}}
           def gh(*args):
               p=subprocess.run(['gh',*map(str,args)],capture_output=True,encoding='utf-8',errors='strict',timeout=600)
               if p.returncode:raise RuntimeError(p.stderr[-2000:])
