@@ -8,33 +8,42 @@
 
 **Antes de utilizar las puertas de enlace, abra los ajustes de red, seleccione una dirección IP virtual libre para la aplicación, pulse «Comprobar y aplicar» y espere la confirmación de que se ha asignado la dirección. Después compruebe las puertas de enlace. No basta con introducir la dirección.**
 
-**4.6.14:** Al abrir MultiRoute de nuevo, la ventana existente pasa al primer plano, incluso si está minimizada u oculta en la bandeja, sin reiniciar las descargas ni la cola. Las solicitudes de activación durante el primer inicio se conservan hasta que la ventana está lista. Los inicios automáticos duplicados permanecen silenciosos; las comprobaciones estrictas de identidad del servicio y del secreto siguen protegiendo la API local.
+**4.6.15 — Comentarios de descargas:** Haga clic derecho en una descarga activa, pausada, fallida o completada y elija **Añadir/editar comentario…**. Escriba o edite varias líneas y pulse **Guardar**. El comentario se conserva al reiniciar y aparece en los detalles del archivo y al pasar el puntero sobre la descarga.
+
+Al guardar, MultiRoute escribe el comentario exacto en UTF-8 en `filename.ext.md` junto al archivo de destino, conservando el nombre completo y su extensión. Si falla la escritura o el Markdown existente es ajeno o se modificó externamente, el comentario permanece en la aplicación y se conserva el archivo. Un comentario vacío borra el texto de la aplicación y elimina únicamente su archivo auxiliar propio sin modificaciones.
+
+Al abrir MultiRoute de nuevo, la ventana existente pasa al primer plano, incluso si está minimizada u oculta en la bandeja, sin reiniciar las descargas ni la cola. Las solicitudes de activación durante el primer inicio se conservan hasta que la ventana está lista. Los inicios automáticos duplicados permanecen silenciosos; las comprobaciones estrictas de identidad del servicio y del secreto siguen protegiendo la API local.
 
 <p align="center"><img src="../images/overview/es/hero.svg" width="1320" alt="MultiRoute Downloader — Más conexiones. Una descarga." /></p>
 
 <p align="center"><strong>Descarga archivos grandes con las conexiones que ya tienes.</strong><br />Combina puertas de enlace independientes de banda ancha y móviles para descargar archivos grandes, conserva el progreso de las transferencias reanudables y comprueba el archivo terminado.</p>
 
 <p align="center">
-  <a href="https://github.com/2018-spec-fdsds/multiroute-downloader/releases/tag/v4.6.14"><strong>Descargar 4.6.14</strong></a> ·
+  <a href="https://github.com/2018-spec-fdsds/multiroute-downloader/releases/tag/v4.6.15"><strong>Descargar 4.6.15</strong></a> ·
   <a href="../../downloads/README.md">Descargas actuales</a> ·
   <a href="../es.md">Guía de usuario</a> ·
   <a href="../../API.ru.txt">Referencia de la API</a> ·
   <a href="../../README.ru.md">Русский</a>
 </p>
 
-<!-- capabilities-4.6.14:start -->
+<!-- capabilities-4.6.15:start -->
 **Vídeo HLS:** [Guía de Chrome / Edge con capturas de pantalla](../hls/HLS-CHROME-EDGE.es.md) · [12 idiomas](../hls/README.md)
 
-## Más posibilidades en 4.6.14
+## Más posibilidades en 4.6.15
 
 Chrome/Edge detecta vídeo HLS compatible: calidad disponible, reanudación y ensamblaje de fragmentos. Se excluyen flujos cifrados, con DRM y directos no compatibles. OS indica la ruta del sistema según OS/VPN; el cliente VPN llega al servidor por la conexión física. Sistema y puertas se comprueban por separado; los gateways no cambian las rutas de otras aplicaciones. Configure carpetas predeterminadas y destinos de vídeo, audio e imágenes con extensiones editables. Cuatro mensajeros adultos muestran el estado, con tamaño del 40–200 %; el saco indica los datos totales pendientes. La API local crea y supervisa descargas según licencia y configuración.
 
-![MultiRoute 4.6.14](../images/v4.6.14/multiroute-4.6.14-downloads-en.png)
+![MultiRoute 4.6.15](../images/v4.6.15/multiroute-4.6.15-downloads-en.png)
 
-[OS / VPN](../images/v4.6.14/multiroute-4.6.14-network-en.png) · [40–200%](../images/v4.6.14/multiroute-4.6.14-appearance-en.png)
+<!-- comments-4.6.15 -->
+
+![Comentarios de descargas](../images/v4.6.15/multiroute-4.6.15-comment-editor-en.png)
+
+
+[OS / VPN](../images/v4.6.15/multiroute-4.6.15-network-en.png) · [40–200%](../images/v4.6.15/multiroute-4.6.15-appearance-en.png)
 
 ![OS / VPN / Gateways](../images/traffic-paths-en.svg)
-<!-- capabilities-4.6.14:end -->
+<!-- capabilities-4.6.15:end -->
 
 ## Por qué existe MultiRoute
 
@@ -78,24 +87,24 @@ Las comprobaciones de archivos comparan los datos ensamblados con una referencia
 
 ## Descarga e instalación
 
-**Versión actual: 4.6.14.** Los instaladores nativos incluyen un entorno Java 21 propio y el componente de red de la plataforma. Abre la aplicación desde su icono habitual.
+**Versión actual: 4.6.15.** Los instaladores nativos incluyen un entorno Java 21 propio y el componente de red de la plataforma. Abre la aplicación desde su icono habitual.
 
 | Tu ordenador | Instalador en un solo archivo |
 | --- | --- |
-| **Windows 11 · x64** | [Windows Setup EXE](https://github.com/2018-spec-fdsds/multiroute-downloader/releases/download/v4.6.14/MultiRoute-Downloader-4.6.14-Windows-x64-Setup.exe) |
-| **Mac · Apple Silicon · macOS 26+** | [Apple Silicon PKG](https://github.com/2018-spec-fdsds/multiroute-downloader/releases/download/v4.6.14/MultiRoute-Downloader-4.6.14-macOS-arm64.pkg) |
-| **Mac · Intel · macOS 15+** | [Intel PKG](https://github.com/2018-spec-fdsds/multiroute-downloader/releases/download/v4.6.14/MultiRoute-Downloader-4.6.14-macOS-x86_64.pkg) |
+| **Windows 11 · x64** | [Windows Setup EXE](https://github.com/2018-spec-fdsds/multiroute-downloader/releases/download/v4.6.15/MultiRoute-Downloader-4.6.15-Windows-x64-Setup.exe) |
+| **Mac · Apple Silicon · macOS 26+** | [Apple Silicon PKG](https://github.com/2018-spec-fdsds/multiroute-downloader/releases/download/v4.6.15/MultiRoute-Downloader-4.6.15-macOS-arm64.pkg) |
+| **Mac · Intel · macOS 15+** | [Intel PKG](https://github.com/2018-spec-fdsds/multiroute-downloader/releases/download/v4.6.15/MultiRoute-Downloader-4.6.15-macOS-x86_64.pkg) |
 
-[Integración con Chrome / Edge](../es.md#chrome-and-edge-integration) · [Sumas de verificación e informe](../../downloads/v4.6.14/README.md) · [Detalles de descarga](../../downloads/README.md)
+[Integración con Chrome / Edge](../es.md#chrome-and-edge-integration) · [Sumas de verificación e informe](../../downloads/v4.6.15/README.md) · [Detalles de descarga](../../downloads/README.md)
 
 El instalador de Windows está en inglés y crea un acceso directo en el escritorio. Npcap se comprueba por separado y, si hace falta, se ofrece su instalador oficial; macOS utiliza libpcap del sistema. Consulta la guía de tu idioma para la instalación y las confirmaciones de seguridad. Hay instaladores nativos públicos para Windows y macOS; aquí no se incluye un instalador de Linux 4.x.
 
-**Free / Pro en 4.6.14:** Free permite usar hasta **2 puertas de enlace**, **3 descargas simultáneas** y crear **3 perfiles de sitios**, con apariencia Graphite/Sistema. Las funciones Pro correspondientes permiten hasta **8 puertas de enlace**, **32 descargas simultáneas**, perfiles adicionales, prioridades, historial e informes de puertas de enlace, operaciones por lotes, la API externa y estilos adicionales. Free no limita deliberadamente la velocidad de descarga. [Detalles completos de las funciones](../licensing.en.md).
+**Free / Pro en 4.6.15:** Free permite usar hasta **2 puertas de enlace**, **3 descargas simultáneas** y crear **3 perfiles de sitios**, con apariencia Graphite/Sistema. Las funciones Pro correspondientes permiten hasta **8 puertas de enlace**, **32 descargas simultáneas**, perfiles adicionales, prioridades, historial e informes de puertas de enlace, operaciones por lotes, la API externa y estilos adicionales. Free no limita deliberadamente la velocidad de descarga. [Detalles completos de las funciones](../licensing.en.md).
 
 
 
 
-## Novedades de 4.6.14
+## Novedades de 4.6.15
 
 - **Respuestas de las puertas de Mac con dirección manual.** Se corrige la captura POSIX para que tanto la dirección manual de la aplicación como DHCP reciban respuestas dirigidas a la MAC propia, como ya sucede en Windows. Un ping del sistema correcto comprueba la conexión del equipo, no la recepción en la dirección virtual de la aplicación.
 
@@ -125,20 +134,20 @@ Se corrige una diferencia del modo de captura, no todas las causas de una puerta
 
 ## Tus transferencias, a la vista
 
-El espacio de trabajo de 4.6.14 pone tus archivos en el centro: columnas separadas de nombre y tamaño, progreso individual, velocidad total y por puerta de enlace, una gráfica de velocidad y detalles de los archivos. Graphite y System están incluidos en Free; los estilos adicionales, como Rose, requieren la función Pro correspondiente.
+El espacio de trabajo de 4.6.15 pone tus archivos en el centro: columnas separadas de nombre y tamaño, progreso individual, velocidad total y por puerta de enlace, una gráfica de velocidad y detalles de los archivos. Graphite y System están incluidos en Free; los estilos adicionales, como Rose, requieren la función Pro correspondiente.
 
-![MultiRoute Downloader 4.6.14 — cola de descargas y velocidades de las puertas de enlace](../images/v4.6.14/multiroute-4.6.14-downloads-en.png)
+![MultiRoute Downloader 4.6.15 — cola de descargas y velocidades de las puertas de enlace](../images/v4.6.15/multiroute-4.6.15-downloads-en.png)
 
 *Interfaz actual de Windows, capturada con un perfil de demostración aislado. Los archivos de ejemplo, el progreso, las velocidades y las vistas habilitadas con Pro ilustran los controles y no son mediciones de rendimiento.*
 
 <details>
 <summary><strong>Ajustes de red e historial de velocidad</strong></summary>
 
-![Dirección de la aplicación y DNS protegido](../images/v4.6.14/multiroute-4.6.14-network-en.png)
+![Dirección de la aplicación y DNS protegido](../images/v4.6.15/multiroute-4.6.15-network-en.png)
 
-![Selección de puertas de enlace y pruebas de velocidad](../images/v4.6.14/multiroute-4.6.14-network-gateways-en.png)
+![Selección de puertas de enlace y pruebas de velocidad](../images/v4.6.15/multiroute-4.6.15-network-gateways-en.png)
 
-![MultiRoute Downloader 4.6.14 — historial de velocidad de descarga](../images/v4.6.14/multiroute-4.6.14-speed-graph-en.png)
+![MultiRoute Downloader 4.6.15 — historial de velocidad de descarga](../images/v4.6.15/multiroute-4.6.15-speed-graph-en.png)
 
 </details>
 
@@ -149,23 +158,23 @@ Elige entre nueve apariencias: Graphite, Nordic, Streams Studio, Neon, Community
 
 <table>
 <tr>
-<td width="50%" valign="top"><strong>Graphite</strong><br /><a href="../images/v4.6.14/multiroute-4.6.14-downloads-en.png"><img src="../images/v4.6.14/multiroute-4.6.14-downloads-en.png" width="420" alt="Graphite" /></a></td>
-<td width="50%" valign="top"><strong>Nordic</strong><br /><a href="../images/v4.6.14/multiroute-4.6.14-clean-nordic-en.png"><img src="../images/v4.6.14/multiroute-4.6.14-clean-nordic-en.png" width="420" alt="Nordic" /></a></td>
+<td width="50%" valign="top"><strong>Graphite</strong><br /><a href="../images/v4.6.15/multiroute-4.6.15-downloads-en.png"><img src="../images/v4.6.15/multiroute-4.6.15-downloads-en.png" width="420" alt="Graphite" /></a></td>
+<td width="50%" valign="top"><strong>Nordic</strong><br /><a href="../images/v4.6.15/multiroute-4.6.15-clean-nordic-en.png"><img src="../images/v4.6.15/multiroute-4.6.15-clean-nordic-en.png" width="420" alt="Nordic" /></a></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><strong>Streams Studio</strong><br /><a href="../images/v4.6.14/multiroute-4.6.14-clean-streams-en.png"><img src="../images/v4.6.14/multiroute-4.6.14-clean-streams-en.png" width="420" alt="Streams Studio" /></a></td>
-<td width="50%" valign="top"><strong>Neon</strong><br /><a href="../images/v4.6.14/multiroute-4.6.14-clean-neon-en.png"><img src="../images/v4.6.14/multiroute-4.6.14-clean-neon-en.png" width="420" alt="Neon" /></a></td>
+<td width="50%" valign="top"><strong>Streams Studio</strong><br /><a href="../images/v4.6.15/multiroute-4.6.15-clean-streams-en.png"><img src="../images/v4.6.15/multiroute-4.6.15-clean-streams-en.png" width="420" alt="Streams Studio" /></a></td>
+<td width="50%" valign="top"><strong>Neon</strong><br /><a href="../images/v4.6.15/multiroute-4.6.15-clean-neon-en.png"><img src="../images/v4.6.15/multiroute-4.6.15-clean-neon-en.png" width="420" alt="Neon" /></a></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><strong>Community</strong><br /><a href="../images/v4.6.14/multiroute-4.6.14-clean-community-en.png"><img src="../images/v4.6.14/multiroute-4.6.14-clean-community-en.png" width="420" alt="Community" /></a></td>
-<td width="50%" valign="top"><strong>Chat</strong><br /><a href="../images/v4.6.14/multiroute-4.6.14-clean-chat-en.png"><img src="../images/v4.6.14/multiroute-4.6.14-clean-chat-en.png" width="420" alt="Chat" /></a></td>
+<td width="50%" valign="top"><strong>Community</strong><br /><a href="../images/v4.6.15/multiroute-4.6.15-clean-community-en.png"><img src="../images/v4.6.15/multiroute-4.6.15-clean-community-en.png" width="420" alt="Community" /></a></td>
+<td width="50%" valign="top"><strong>Chat</strong><br /><a href="../images/v4.6.15/multiroute-4.6.15-clean-chat-en.png"><img src="../images/v4.6.15/multiroute-4.6.15-clean-chat-en.png" width="420" alt="Chat" /></a></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><strong>Studio</strong><br /><a href="../images/v4.6.14/multiroute-4.6.14-clean-studio-en.png"><img src="../images/v4.6.14/multiroute-4.6.14-clean-studio-en.png" width="420" alt="Studio" /></a></td>
-<td width="50%" valign="top"><strong>Rose</strong><br /><a href="../images/v4.6.14/multiroute-4.6.14-clean-rose-en.png"><img src="../images/v4.6.14/multiroute-4.6.14-clean-rose-en.png" width="420" alt="Rose" /></a></td>
+<td width="50%" valign="top"><strong>Studio</strong><br /><a href="../images/v4.6.15/multiroute-4.6.15-clean-studio-en.png"><img src="../images/v4.6.15/multiroute-4.6.15-clean-studio-en.png" width="420" alt="Studio" /></a></td>
+<td width="50%" valign="top"><strong>Rose</strong><br /><a href="../images/v4.6.15/multiroute-4.6.15-clean-rose-en.png"><img src="../images/v4.6.15/multiroute-4.6.15-clean-rose-en.png" width="420" alt="Rose" /></a></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><strong>System</strong><br /><a href="../images/v4.6.14/multiroute-4.6.14-skin-system-en.png"><img src="../images/v4.6.14/multiroute-4.6.14-skin-system-en.png" width="420" alt="System" /></a></td>
+<td width="50%" valign="top"><strong>System</strong><br /><a href="../images/v4.6.15/multiroute-4.6.15-skin-system-en.png"><img src="../images/v4.6.15/multiroute-4.6.15-skin-system-en.png" width="420" alt="System" /></a></td>
 <td width="50%" valign="top"></td>
 </tr>
 </table>
@@ -182,12 +191,12 @@ Al terminar una descarga, el mensajero deja la carga entregada y se desvanece. S
 
 <table>
 <tr>
-<td width="50%" valign="top"><strong>Mensajero</strong><br /><a href="../images/v4.6.14/man-256mib-walk.png"><img src="../images/v4.6.14/man-256mib-walk.png" width="420" alt="Mensajero" /></a></td>
-<td width="50%" valign="top"><strong>Mensajera</strong><br /><a href="../images/v4.6.14/woman-256mib-walk.png"><img src="../images/v4.6.14/woman-256mib-walk.png" width="420" alt="Mensajera" /></a></td>
+<td width="50%" valign="top"><strong>Mensajero</strong><br /><a href="../images/v4.6.15/man-256mib-walk.png"><img src="../images/v4.6.15/man-256mib-walk.png" width="420" alt="Mensajero" /></a></td>
+<td width="50%" valign="top"><strong>Mensajera</strong><br /><a href="../images/v4.6.15/woman-256mib-walk.png"><img src="../images/v4.6.15/woman-256mib-walk.png" width="420" alt="Mensajera" /></a></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><strong>Mensajero 2</strong><br /><a href="../images/v4.6.14/male_brown-256mib-walk.png"><img src="../images/v4.6.14/male_brown-256mib-walk.png" width="420" alt="Mensajero" /></a></td>
-<td width="50%" valign="top"><strong>Mensajera 2</strong><br /><a href="../images/v4.6.14/female_brown-256mib-walk.png"><img src="../images/v4.6.14/female_brown-256mib-walk.png" width="420" alt="Mensajera" /></a></td>
+<td width="50%" valign="top"><strong>Mensajero 2</strong><br /><a href="../images/v4.6.15/male_brown-256mib-walk.png"><img src="../images/v4.6.15/male_brown-256mib-walk.png" width="420" alt="Mensajero" /></a></td>
+<td width="50%" valign="top"><strong>Mensajera 2</strong><br /><a href="../images/v4.6.15/female_brown-256mib-walk.png"><img src="../images/v4.6.15/female_brown-256mib-walk.png" width="420" alt="Mensajera" /></a></td>
 </tr>
 </table>
 
@@ -195,12 +204,12 @@ Al terminar una descarga, el mensajero deja la carga entregada y se desvanece. S
 
 <table>
 <tr>
-<td width="50%" valign="top"><strong>Mensajero</strong><br /><a href="../images/v4.6.14/man-2048mib-walk.png"><img src="../images/v4.6.14/man-2048mib-walk.png" width="420" alt="Mensajero" /></a></td>
-<td width="50%" valign="top"><strong>Mensajera</strong><br /><a href="../images/v4.6.14/woman-2048mib-walk.png"><img src="../images/v4.6.14/woman-2048mib-walk.png" width="420" alt="Mensajera" /></a></td>
+<td width="50%" valign="top"><strong>Mensajero</strong><br /><a href="../images/v4.6.15/man-2048mib-walk.png"><img src="../images/v4.6.15/man-2048mib-walk.png" width="420" alt="Mensajero" /></a></td>
+<td width="50%" valign="top"><strong>Mensajera</strong><br /><a href="../images/v4.6.15/woman-2048mib-walk.png"><img src="../images/v4.6.15/woman-2048mib-walk.png" width="420" alt="Mensajera" /></a></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><strong>Mensajero 2</strong><br /><a href="../images/v4.6.14/male_brown-2048mib-walk.png"><img src="../images/v4.6.14/male_brown-2048mib-walk.png" width="420" alt="Mensajero" /></a></td>
-<td width="50%" valign="top"><strong>Mensajera 2</strong><br /><a href="../images/v4.6.14/female_brown-2048mib-walk.png"><img src="../images/v4.6.14/female_brown-2048mib-walk.png" width="420" alt="Mensajera" /></a></td>
+<td width="50%" valign="top"><strong>Mensajero 2</strong><br /><a href="../images/v4.6.15/male_brown-2048mib-walk.png"><img src="../images/v4.6.15/male_brown-2048mib-walk.png" width="420" alt="Mensajero" /></a></td>
+<td width="50%" valign="top"><strong>Mensajera 2</strong><br /><a href="../images/v4.6.15/female_brown-2048mib-walk.png"><img src="../images/v4.6.15/female_brown-2048mib-walk.png" width="420" alt="Mensajera" /></a></td>
 </tr>
 </table>
 
@@ -208,12 +217,12 @@ Al terminar una descarga, el mensajero deja la carga entregada y se desvanece. S
 
 <table>
 <tr>
-<td width="50%" valign="top"><strong>Mensajero</strong><br /><a href="../images/v4.6.14/man-12288mib-walk.png"><img src="../images/v4.6.14/man-12288mib-walk.png" width="420" alt="Mensajero" /></a></td>
-<td width="50%" valign="top"><strong>Mensajera</strong><br /><a href="../images/v4.6.14/woman-12288mib-walk.png"><img src="../images/v4.6.14/woman-12288mib-walk.png" width="420" alt="Mensajera" /></a></td>
+<td width="50%" valign="top"><strong>Mensajero</strong><br /><a href="../images/v4.6.15/man-12288mib-walk.png"><img src="../images/v4.6.15/man-12288mib-walk.png" width="420" alt="Mensajero" /></a></td>
+<td width="50%" valign="top"><strong>Mensajera</strong><br /><a href="../images/v4.6.15/woman-12288mib-walk.png"><img src="../images/v4.6.15/woman-12288mib-walk.png" width="420" alt="Mensajera" /></a></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><strong>Mensajero 2</strong><br /><a href="../images/v4.6.14/male_brown-12288mib-walk.png"><img src="../images/v4.6.14/male_brown-12288mib-walk.png" width="420" alt="Mensajero" /></a></td>
-<td width="50%" valign="top"><strong>Mensajera 2</strong><br /><a href="../images/v4.6.14/female_brown-12288mib-walk.png"><img src="../images/v4.6.14/female_brown-12288mib-walk.png" width="420" alt="Mensajera" /></a></td>
+<td width="50%" valign="top"><strong>Mensajero 2</strong><br /><a href="../images/v4.6.15/male_brown-12288mib-walk.png"><img src="../images/v4.6.15/male_brown-12288mib-walk.png" width="420" alt="Mensajero" /></a></td>
+<td width="50%" valign="top"><strong>Mensajera 2</strong><br /><a href="../images/v4.6.15/female_brown-12288mib-walk.png"><img src="../images/v4.6.15/female_brown-12288mib-walk.png" width="420" alt="Mensajera" /></a></td>
 </tr>
 </table>
 
@@ -223,12 +232,12 @@ Configura la carpeta de descarga, los perfiles de sitios y el idioma; después a
 
 <table>
 <tr>
-<td width="50%" valign="top"><strong>Ajustes de la aplicación</strong><br /><a href="../images/v4.6.14/multiroute-4.6.14-settings-en.png"><img src="../images/v4.6.14/multiroute-4.6.14-settings-en.png" width="420" alt="Ajustes de la aplicación" /></a></td>
-<td width="50%" valign="top"><strong>Apariencia, mensajero y sonidos</strong><br /><a href="../images/v4.6.14/multiroute-4.6.14-appearance-en.png"><img src="../images/v4.6.14/multiroute-4.6.14-appearance-en.png" width="420" alt="Apariencia, mensajero y sonidos" /></a></td>
+<td width="50%" valign="top"><strong>Ajustes de la aplicación</strong><br /><a href="../images/v4.6.15/multiroute-4.6.15-settings-en.png"><img src="../images/v4.6.15/multiroute-4.6.15-settings-en.png" width="420" alt="Ajustes de la aplicación" /></a></td>
+<td width="50%" valign="top"><strong>Apariencia, mensajero y sonidos</strong><br /><a href="../images/v4.6.15/multiroute-4.6.15-appearance-en.png"><img src="../images/v4.6.15/multiroute-4.6.15-appearance-en.png" width="420" alt="Apariencia, mensajero y sonidos" /></a></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><strong>Dirección de la aplicación y DNS protegido</strong><br /><a href="../images/v4.6.14/multiroute-4.6.14-network-en.png"><img src="../images/v4.6.14/multiroute-4.6.14-network-en.png" width="420" alt="Dirección de la aplicación y DNS protegido" /></a></td>
-<td width="50%" valign="top"><strong>Selección de puertas de enlace y pruebas de velocidad</strong><br /><a href="../images/v4.6.14/multiroute-4.6.14-network-gateways-en.png"><img src="../images/v4.6.14/multiroute-4.6.14-network-gateways-en.png" width="420" alt="Selección de puertas de enlace y pruebas de velocidad" /></a></td>
+<td width="50%" valign="top"><strong>Dirección de la aplicación y DNS protegido</strong><br /><a href="../images/v4.6.15/multiroute-4.6.15-network-en.png"><img src="../images/v4.6.15/multiroute-4.6.15-network-en.png" width="420" alt="Dirección de la aplicación y DNS protegido" /></a></td>
+<td width="50%" valign="top"><strong>Selección de puertas de enlace y pruebas de velocidad</strong><br /><a href="../images/v4.6.15/multiroute-4.6.15-network-gateways-en.png"><img src="../images/v4.6.15/multiroute-4.6.15-network-gateways-en.png" width="420" alt="Selección de puertas de enlace y pruebas de velocidad" /></a></td>
 </tr>
 </table>
 
@@ -237,8 +246,8 @@ Configura la carpeta de descarga, los perfiles de sitios y el idioma; después a
 
 <table>
 <tr>
-<td width="50%" valign="top"><strong>Crear una descarga</strong><br /><a href="../images/v4.6.14/multiroute-4.6.14-new-download-en.png"><img src="../images/v4.6.14/multiroute-4.6.14-new-download-en.png" width="420" alt="Crear una descarga" /></a></td>
-<td width="50%" valign="top"><strong>Espacio de trabajo de subidas</strong><br /><a href="../images/v4.6.14/multiroute-4.6.14-uploads-en.png"><img src="../images/v4.6.14/multiroute-4.6.14-uploads-en.png" width="420" alt="Espacio de trabajo de subidas" /></a></td>
+<td width="50%" valign="top"><strong>Crear una descarga</strong><br /><a href="../images/v4.6.15/multiroute-4.6.15-new-download-en.png"><img src="../images/v4.6.15/multiroute-4.6.15-new-download-en.png" width="420" alt="Crear una descarga" /></a></td>
+<td width="50%" valign="top"><strong>Espacio de trabajo de subidas</strong><br /><a href="../images/v4.6.15/multiroute-4.6.15-uploads-en.png"><img src="../images/v4.6.15/multiroute-4.6.15-uploads-en.png" width="420" alt="Espacio de trabajo de subidas" /></a></td>
 </tr>
 </table>
 
@@ -301,7 +310,7 @@ La gestión general mediante la API externa requiere la función Pro correspondi
 
 La aplicación utiliza su propia dirección IPv4 local y una dirección MAC de aplicación para que las puertas de enlace seleccionadas funcionen con independencia de la puerta de enlace predeterminada del sistema operativo, sin cambiar las rutas del sistema ni la MAC del adaptador físico. Utiliza una dirección libre en la subred real correspondiente. Mantén la dirección manual fuera de la asignación automática de DHCP, o resérvala/exclúyela en los servidores DHCP de la LAN; después utiliza **Comprobar y aplicar** en los ajustes de red. [Selección y comprobación de la dirección](../es.md#application-virtual-ip).
 
-Se verificaron el contenido y los metadatos de los instaladores de Windows 4.6.14; los paquetes de macOS superaron las comprobaciones de los componentes nativos y del entorno Java en los ejecutores de CI de destino. Las transferencias mediante puertas de enlace con LAN/DHCP en un Mac físico aún necesitan validación en hardware. [Informe de verificación](../../NATIVE-INSTALLER-TESTS.json).
+Se verificaron el contenido y los metadatos de los instaladores de Windows 4.6.15; los paquetes de macOS superaron las comprobaciones de los componentes nativos y del entorno Java en los ejecutores de CI de destino. Las transferencias mediante puertas de enlace con LAN/DHCP en un Mac físico aún necesitan validación en hardware. [Informe de verificación](../../NATIVE-INSTALLER-TESTS.json).
 
 ## Autor y licencia
 
@@ -309,4 +318,4 @@ Creado por **[2018-spec-fdsds](https://github.com/2018-spec-fdsds)**. El uso gra
 
 [Licencia](../../LICENSE.txt) · [Resumen de la licencia](../../LICENSING.md) · [Avisos de terceros](../../THIRD-PARTY-NOTICES.txt)
 
-Esta área de distribución contiene los instaladores actuales de la versión 4.6.14 y la documentación de usuario.
+Esta área de distribución contiene los instaladores actuales de la versión 4.6.15 y la documentación de usuario.

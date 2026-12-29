@@ -1,0 +1,3 @@
+ed6f6b624a64743953c607a8687bd30b  MultiRoute-Downloader-4.6.15-Windows-x64-Setup.exe
+c224a42324e23690af638676e202f6c8  MultiRoute-Downloader-4.6.15-macOS-arm64.pkg
+694fef2b30189a7530cfa3d0ea19e687  MultiRoute-Downloader-4.6.15-macOS-x86_64.pkg

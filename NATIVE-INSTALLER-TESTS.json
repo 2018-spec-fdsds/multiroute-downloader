@@ -1,62 +1,62 @@
 {
   "status": "PASS",
-  "version": "4.6.14",
-  "jar_sha256": "9b15534259fc139a18fb7de669ba0fb486a7fa4aaab409b0fe4de9dc4f967f6e",
+  "version": "4.6.15",
+  "jar_sha256": "0960b6e1b226aa1b8d1161d25823d7251a5b3b9b8590ad425628a8ebab90f548",
   "windows": {
-    "installer_sha256": "81892745cabb7799281c5150dc7fb37df2fc6e635ed34881ccdd3a5101cd0f07",
-    "installer_bytes": 317119488,
-    "embedded_jar_sha256": "9b15534259fc139a18fb7de669ba0fb486a7fa4aaab409b0fe4de9dc4f967f6e",
-    "cabinet_files_verified": 1068,
-    "approved_docs_stage_files_verified": 674,
-    "utf8_text_files_verified": 167,
+    "installer_sha256": "0353e79f1b70105c718e11cfe441155a6ff64b7312b794aaa230e3a7bf603e93",
+    "installer_bytes": 317172736,
+    "embedded_jar_sha256": "0960b6e1b226aa1b8d1161d25823d7251a5b3b9b8590ad425628a8ebab90f548",
+    "cabinet_files_verified": 1070,
+    "approved_docs_stage_files_verified": 676,
+    "utf8_text_files_verified": 166,
     "installer_language": "en-US (1033)",
     "desktop_shortcut": true,
-    "extension_version": "4.6.14"
+    "extension_version": "4.6.15"
   },
   "macos": [
     {
       "architecture": "arm64",
-      "package_name": "MultiRoute-Downloader-4.6.14-macOS-arm64.pkg",
-      "package_bytes": 321907132,
-      "package_sha256": "626dd11c4934b21aa6ae40fd96e47ad6149d6f19a5aee801b7b9e7d5f2a45ffc",
-      "targeted_checks": 1064,
+      "package_name": "MultiRoute-Downloader-4.6.15-macOS-arm64.pkg",
+      "package_bytes": 321961338,
+      "package_sha256": "6df89e4aeeb5772f25ea1982669b3786a4a4e3286cdbaf034d287d73a397f859",
+      "targeted_checks": 1395,
       "native_launcher_verified": true,
       "physical_LAN_or_DHCP_hardware_tested": false
     },
     {
       "architecture": "x86_64",
-      "package_name": "MultiRoute-Downloader-4.6.14-macOS-x86_64.pkg",
-      "package_bytes": 315628828,
-      "package_sha256": "79d2826ebfe9c2672343370ba75481c5baa4a8ce373b025a997b3d12452fb5c8",
-      "targeted_checks": 1064,
+      "package_name": "MultiRoute-Downloader-4.6.15-macOS-x86_64.pkg",
+      "package_bytes": 315678569,
+      "package_sha256": "b206be4c669453d5089205e2e3e4890195f5f0f69f0fd5caabcd03f5e2a96d13",
+      "targeted_checks": 1395,
       "native_launcher_verified": true,
       "physical_LAN_or_DHCP_hardware_tested": false
     }
   ],
   "repeat_launch": {
-    "early_identity_before_transfer_initialization": true,
-    "pending_activation_until_window_ready": true,
     "normal_repeat_does_not_replace_controller": true,
-    "autostart_repeat_stays_quiet": true,
-    "unknown_listener_still_rejected": true,
-    "exact_instance_key_required": true,
-    "loopback_bypasses_http_proxy": true,
-    "targeted_windows_foreground_permission": true,
-    "integration_http_and_ui_checks": 35,
-    "autostart_process_checks": 44,
-    "autostart_ui_checks": 126,
-    "lsof_parser_checks": 10,
-    "isolated_core_cases": 3,
     "installed_normal_repeat_exit": 0,
-    "installed_normal_repeat_keeps_pid": true
+    "installed_normal_repeat_keeps_pid": true,
+    "manual_pauses_preserved": true
+  },
+  "comments": {
+    "core_checks": 46,
+    "editor_checks": 220,
+    "menu_to_manifest_checks": 63,
+    "context_menu_regression_checks": 138,
+    "start_column_regression_checks": 75,
+    "utf8_sidecar_and_manifest_checked": true,
+    "active_owned_http_download_checked": true,
+    "unrelated_markdown_preserved": true,
+    "user_payloads_accessed": false
   },
   "local_update": {
-    "version": "4.6.14",
+    "version": "4.6.15",
     "job_metadata_unchanged": true,
     "default_pointer_unchanged": true
   },
   "screenshots": {
-    "current_english_images": 30,
+    "current_english_images": 32,
     "hls_languages": 12,
     "hls_images": 72,
     "courier_images": "static",

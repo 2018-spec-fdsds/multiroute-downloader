@@ -1,4 +1,4 @@
-# MultiRoute Downloader 4.6.14 — English guide
+# MultiRoute Downloader 4.6.15 — English guide
 
 [macOS: installation and first launch](macos/en.md)
 
@@ -8,13 +8,27 @@
 
 **English** · [Русский](ru.md) · [Deutsch](de.md) · [Español](es.md) · [Français](fr.md) · [Home](../README.md) · [中文](zh.md) · [한국어](ko.md) · [العربية](ar.md) · [Italiano](it.md) · [日本語](ja.md) · [हिन्दी](hi.md) · [Tiếng Việt](vi.md)
 
+<!-- comments-4.6.15:start -->
+
+## Download comments
+
+Right-click any active, paused, failed or completed download and choose **Add/edit comment…**. Enter or edit several lines, then click **Save**. The comment survives application restarts and appears in File details and the download tooltip.
+
+When you save, MultiRoute writes the exact comment as UTF-8 in `filename.ext.md` beside the target file, retaining the complete filename and extension. If writing fails or an existing Markdown file is unowned or externally changed, the comment remains in the application and that file is preserved. Saving an empty comment clears the application comment and removes only its own unchanged sidecar.
+
+![Download comments — menu](images/v4.6.15/multiroute-4.6.15-comment-menu-en.png)
+
+![Download comments](images/v4.6.15/multiroute-4.6.15-comment-editor-en.png)
+
+<!-- comments-4.6.15:end -->
+
 <!-- current437:start -->
 
 <a name="current-free-pro"></a>
 
-## 4.6.14 — Current behavior, Free and Pro
+## 4.6.15 — Current behavior, Free and Pro
 
-This guide covers MultiRoute Downloader 4.6.14. Download native installers and published checksums from the [4.6.14 release](https://github.com/2018-spec-fdsds/multiroute-downloader/releases/tag/v4.6.14). The following sections describe its current features and license capabilities.
+This guide covers MultiRoute Downloader 4.6.15. Download native installers and published checksums from the [4.6.15 release](https://github.com/2018-spec-fdsds/multiroute-downloader/releases/tag/v4.6.15). The following sections describe its current features and license capabilities.
 
 ### License limits and features
 
@@ -52,7 +66,7 @@ The reference is saved without restarting or clearing progress. MD5, SHA-256 or 
 
 The latest saved reference is used for final assembly verification. Editing it does not clear bytes or restart the transfer. A completed-file recheck keeps the file and reports verified, mismatch or error separately from download completion. Publisher references are retained independently. One whole-file reference cannot describe several torrent files. Hash comparison checks integrity against a reference, not whether content is harmless; prefer a trusted SHA-256/SHA-512 reference for security decisions.
 
-### API access in 4.6.14
+### API access in 4.6.15
 
 The localhost JSON API uses UTF-8 and no ordinary API token. External management requires automation_api; other capabilities are checked too, so that right alone does not permit batch creation or extra gateways. Free retains narrow read-only diagnostics, the private authenticated lifecycle endpoint, and the opt-in single-link browser bridge. See [API reference](../API.ru.txt) and [OpenAPI](../openapi.yaml); do not expose the port to the LAN/Internet.
 
@@ -66,7 +80,7 @@ File names and sizes have separate columns. Sort size numerically, independently
 Hover over a file name to see its full name, save path, transfer protocol and source address or local source path. Torrent tasks show BitTorrent even when their metadata was opened through HTTPS. When available, the repository address appears below the actual file URL. Embedded credentials, query values and fragments are hidden; a recognized public magnet infohash may remain visible. This changes only the tooltip, not the saved download URL or transfer state.
 
 
-### Gateway priorities and transfer diagnostics in 4.6.14
+### Gateway priorities and transfer diagnostics in 4.6.15
 
 In Network settings, set each gateway’s priority from **0 to 1000**; the main gateway meter shows its value. A higher number prefers that gateway for a small or whole-file download and gives it more parallel segments for a large file. Selected working gateways still help. Equal values preserve the selected order; a failed or stalled preferred gateway can hand work to another selected gateway. This is a preference, not a promised bandwidth ratio.
 
@@ -76,11 +90,11 @@ Settings expose the number of simultaneous downloads within the signed limit and
 
 The individual log remains available for completed files. Settings → **Errors and solutions** opens an offline searchable guide with 25 topics in all 12 interface languages. Save-location controls and file properties show available space in GB. A local full-disk condition is reported as **Not enough space on disk**, retains saved parts and does not become an endless network retry. Saved-prefix progress stays visible while a resumed small segment waits for new data.
 
-### Remaining download data · 4.6.14
+### Remaining download data · 4.6.15
 
 The download table now has a separate **Remaining data** column. It shows the bytes still to download, independently of the remaining-time estimate, and sorts numerically. The value uses current saved and in-flight progress, never falls below zero, and is shown as a dash while the total size is unknown.
 
-### Safer Mac startup and gateway setup · 4.6.14
+### Safer Mac startup and gateway setup · 4.6.15
 
 Native Mac startup recovers the recognizable legacy relative default, including a missing leading slash, using a verified existing profile or an empty user-owned default. Ambiguous custom locations still require an explicit choice instead of guessing.
 
@@ -90,7 +104,7 @@ The Mac network component 4.3.2 handles an adapter MAC hidden by macOS while ret
 
 **macOS:** `/Applications/MultiRoute Downloader.app` · `/Library/PrivilegedHelperTools/MultiRouteResume/4.3.2/{gateway-net,gateway-launch}`.
 
-### Mac gateway replies with a manual address · 4.6.14
+### Mac gateway replies with a manual address · 4.6.15
 
 The POSIX capture setup is corrected so both a manually selected application address and DHCP use a receive mode that accepts replies addressed to the application’s own MAC, matching the existing Windows behavior. A working system ping tests the computer’s own connection; it does not prove that the application’s virtual address can receive gateway replies.
 
@@ -176,7 +190,7 @@ API configuration adds `dnssec`: `off`, `validate` or `require` (System mode acc
 
 **HTTP range handling:** CDNs such as Civitai that return HTTP 200 for a range starting at zero are checked with a nonzero range. The first segment stays bounded; compatible saved sequential data can resume as segments. A temporary HTTP 200 for a nonzero range retries after 2–30 seconds while preserving saved data and keeping the gateway worker available. A persistent per-gateway transfer journal distinguishes received traffic from saved progress. [Transfer diagnostics](transfer-diagnostics.en.md).
 
-[4.6.14 installers](../downloads/v4.6.14/README.md) include a private Java 21 runtime. Windows Setup uses English and creates a desktop shortcut; Npcap remains separately required. macOS uses system libpcap. Follow the installation and security confirmations below.
+[4.6.15 installers](../downloads/v4.6.15/README.md) include a private Java 21 runtime. Windows Setup uses English and creates a desktop shortcut; Npcap remains separately required. macOS uses system libpcap. Follow the installation and security confirmations below.
 
 MultiRoute Downloader is a Java desktop application that downloads files through one or more **gateways** on your local network. It assigns available parts to those gateways, preserves verified data and assembles the completed file. A local API lets other applications submit and manage downloads. The desktop window is not a web interface.
 
@@ -210,18 +224,18 @@ For example, in a `192.168.1.0/24` LAN, the computer keeps its normal `192.168.1
 
 Current application windows are shown below. Open the full-size image to read individual controls. Example transfer values are illustrative.
 
-![MultiRoute Downloader — download queue and gateway speeds](images/v4.6.14/multiroute-4.6.14-downloads-en.png)
+![MultiRoute Downloader — download queue and gateway speeds](images/v4.6.15/multiroute-4.6.15-downloads-en.png)
 
 *Current Windows interface, captured in an isolated demonstration profile. Example files, progress, speeds and Pro-enabled views illustrate the controls and are not performance measurements.*
 
 <table>
 <tr>
-<td width="50%" valign="top"><strong>Application settings</strong><br /><a href="images/v4.6.14/multiroute-4.6.14-settings-en.png"><img src="images/v4.6.14/multiroute-4.6.14-settings-en.png" width="420" alt="Application settings" /></a></td>
-<td width="50%" valign="top"><strong>Appearance, courier and sounds</strong><br /><a href="images/v4.6.14/multiroute-4.6.14-appearance-en.png"><img src="images/v4.6.14/multiroute-4.6.14-appearance-en.png" width="420" alt="Appearance, courier and sounds" /></a></td>
+<td width="50%" valign="top"><strong>Application settings</strong><br /><a href="images/v4.6.15/multiroute-4.6.15-settings-en.png"><img src="images/v4.6.15/multiroute-4.6.15-settings-en.png" width="420" alt="Application settings" /></a></td>
+<td width="50%" valign="top"><strong>Appearance, courier and sounds</strong><br /><a href="images/v4.6.15/multiroute-4.6.15-appearance-en.png"><img src="images/v4.6.15/multiroute-4.6.15-appearance-en.png" width="420" alt="Appearance, courier and sounds" /></a></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><strong>Application address and protected DNS</strong><br /><a href="images/v4.6.14/multiroute-4.6.14-network-en.png"><img src="images/v4.6.14/multiroute-4.6.14-network-en.png" width="420" alt="Application address and protected DNS" /></a></td>
-<td width="50%" valign="top"><strong>Gateway selection and speed checks</strong><br /><a href="images/v4.6.14/multiroute-4.6.14-network-gateways-en.png"><img src="images/v4.6.14/multiroute-4.6.14-network-gateways-en.png" width="420" alt="Gateway selection and speed checks" /></a></td>
+<td width="50%" valign="top"><strong>Application address and protected DNS</strong><br /><a href="images/v4.6.15/multiroute-4.6.15-network-en.png"><img src="images/v4.6.15/multiroute-4.6.15-network-en.png" width="420" alt="Application address and protected DNS" /></a></td>
+<td width="50%" valign="top"><strong>Gateway selection and speed checks</strong><br /><a href="images/v4.6.15/multiroute-4.6.15-network-gateways-en.png"><img src="images/v4.6.15/multiroute-4.6.15-network-gateways-en.png" width="420" alt="Gateway selection and speed checks" /></a></td>
 </tr>
 </table>
 
@@ -246,13 +260,13 @@ Linux is supported by the application, but no Linux 4.x installer is published i
 
 Before updating, wait for active downloads, uploads and final file verification to finish. Then exit from the tray and run the complete new installer. Preserve the existing data folder, downloaded files and saved parts.
 
-## Native installers 4.6.14: Windows and macOS
+## Native installers 4.6.15: Windows and macOS
 
 | System | Installer | Launch after installation |
 | --- | --- | --- |
-| Windows 11 x64 | [MultiRoute-Downloader-4.6.14-Windows-x64-Setup.exe](https://github.com/2018-spec-fdsds/multiroute-downloader/releases/download/v4.6.14/MultiRoute-Downloader-4.6.14-Windows-x64-Setup.exe) | **MultiRoute Downloader** in the Start menu or its desktop shortcut |
-| Apple Silicon, macOS 26+ | [MultiRoute-Downloader-4.6.14-macOS-arm64.pkg](https://github.com/2018-spec-fdsds/multiroute-downloader/releases/download/v4.6.14/MultiRoute-Downloader-4.6.14-macOS-arm64.pkg) | **MultiRoute Downloader** in Applications, Spotlight or the Dock |
-| Intel, macOS 15+ | [MultiRoute-Downloader-4.6.14-macOS-x86_64.pkg](https://github.com/2018-spec-fdsds/multiroute-downloader/releases/download/v4.6.14/MultiRoute-Downloader-4.6.14-macOS-x86_64.pkg) | **MultiRoute Downloader** in Applications, Spotlight or the Dock |
+| Windows 11 x64 | [MultiRoute-Downloader-4.6.15-Windows-x64-Setup.exe](https://github.com/2018-spec-fdsds/multiroute-downloader/releases/download/v4.6.15/MultiRoute-Downloader-4.6.15-Windows-x64-Setup.exe) | **MultiRoute Downloader** in the Start menu or its desktop shortcut |
+| Apple Silicon, macOS 26+ | [MultiRoute-Downloader-4.6.15-macOS-arm64.pkg](https://github.com/2018-spec-fdsds/multiroute-downloader/releases/download/v4.6.15/MultiRoute-Downloader-4.6.15-macOS-arm64.pkg) | **MultiRoute Downloader** in Applications, Spotlight or the Dock |
+| Intel, macOS 15+ | [MultiRoute-Downloader-4.6.15-macOS-x86_64.pkg](https://github.com/2018-spec-fdsds/multiroute-downloader/releases/download/v4.6.15/MultiRoute-Downloader-4.6.15-macOS-x86_64.pkg) | **MultiRoute Downloader** in Applications, Spotlight or the Dock |
 
 The twelve language guides and screenshots are included for offline use. Windows: `%LOCALAPPDATA%/MultiRoute Downloader App/app/docs/`. macOS: in Finder choose **Show Package Contents** on the installed app, then open `Contents/app/docs/`. Open `en.md`, `ru.md`, `de.md`, `es.md`, `fr.md`, `zh.md`, `ko.md`, `ar.md`, `it.md`, `ja.md`, `hi.md` or `vi.md` in a text or Markdown viewer.
 
@@ -374,7 +388,7 @@ Set network configuration in the window or with `POST /network` first. See the e
 
 ## Data, updates and removal
 
-### Native installers 4.6.14
+### Native installers 4.6.15
 
 | Platform | Settings, history and logs | Application/runtime | Network component |
 | --- | --- | --- | --- |
